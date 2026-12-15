@@ -1,6 +1,23 @@
 # jogo-da-velha
-Jogo da velha desenvolvido para a cadeira de Inteligência Artificial.
 
-- Você foi contratado por uma desenvolvera de jogos clássicos casuais. Como primeira tarefa foi lhe solicitado o desenvolvimento de um jogo passatempo muito popular, o Jogo da Velha. Desenvolva um programa de computador capaz de jogar o jogo da velha contra um ser humano de maneira ótima. Você deve modelar o jogo como um problema de busca competitiva, ou seja, você deve implementar o algoritmo Minimax com poda Alpha Beta para derrotar seu oponente.
+Tic-tac-toe ("jogo da velha" in Portuguese) against a bot that picks its moves with minimax and alpha-beta pruning. Made for an Artificial Intelligence course at UNIFOR.
 
-- O jogo deve ter uma interface gráfica mínima para facilitar a interação com a pessoa.
+![A game in progress](docs/preview.png)
+
+## How the bot plays
+
+- The board is kept as a 3x3 array.
+- On its turn, the bot tries every empty cell and scores the outcome with minimax: +1 if X wins, -1 if O wins, 0 for a tie. It plays the cell with the best score for its side.
+- Alpha-beta pruning skips branches that can't change that choice.
+- Who plays X and who plays O is drawn at random each round.
+
+## Running
+
+Plain HTML, CSS and JavaScript, served by a small Express server:
+
+```bash
+npm install
+node server.js
+```
+
+Then open http://localhost:3000.
